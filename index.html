@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TambayLand | Daily Reminder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+	<link rel="icon" type="image/png" href="favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <header>
+            <div class="logo-section">
+                <i class="fa-solid fa-sun fa-spin-pulse" style="color: #FFD700;"></i>
+                <h1>TambayLand <span class="accent">Daily Reminder</span></h1>
+            </div>
+            <p class="subtitle">Spread positivity, motivation, and good vibes to the server.</p>
+        </header>
+
+        <main class="main-layout">
+            
+            <section class="composer glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-pen-nib"></i> Compose Reminder</h2>
+                    <button class="inspire-btn" onclick="generateQuote()" title="Get a random quote">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Inspire Me
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <label>Category / Vibe</label>
+                    <div class="vibe-selector" id="vibeSelector">
+                        <button class="vibe-btn active" data-color="#00F260" data-tag="Motivation" data-icon="🔥"><i class="fa-solid fa-fire"></i> Motivation</button>
+                        <button class="vibe-btn" data-color="#00C9FF" data-tag="Self Care" data-icon="🌿"><i class="fa-solid fa-spa"></i> Self Care</button>
+                        <button class="vibe-btn" data-color="#FFD700" data-tag="Wisdom" data-icon="💡"><i class="fa-solid fa-lightbulb"></i> Wisdom</button>
+                        <button class="vibe-btn" data-color="#FF0055" data-tag="Love" data-icon="❤️"><i class="fa-solid fa-heart"></i> Love</button>
+                        <button class="vibe-btn" data-color="#9D50BB" data-tag="Faith" data-icon="🙏"><i class="fa-solid fa-praying-hands"></i> Faith</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Your Message</label>
+                    <textarea id="messageInput" placeholder="Type a quote, a reminder, or something uplifting..." maxlength="1000" oninput="updatePreview()"></textarea>
+                    <div class="char-count"><span id="charCount">0</span>/1000</div>
+                </div>
+
+                <div class="input-group">
+                    <label>Contributed By</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user-tag"></i>
+                        <input type="text" id="authorInput" placeholder="Your Name / Alias" maxlength="30" oninput="updatePreview()">
+                    </div>
+                </div>
+
+                <button id="sendBtn" onclick="sendReminder()">
+                    <span>Send to Discord</span> <i class="fa-brands fa-discord"></i>
+                </button>
+            </section>
+
+            <section class="preview-section">
+                <h3><i class="fa-brands fa-discord"></i> Live Preview</h3>
+                
+                <div class="discord-embed-mock">
+                    <div class="embed-side-color" id="previewColorBar"></div>
+                    <div class="embed-content">
+                        <div class="embed-author">TambayLand Support <span class="bot-tag">APP</span></div>
+                        <div class="embed-title" id="previewTitle">🌟 Daily Reminder: Motivation</div>
+                        
+                        <div class="embed-desc" id="previewDesc">Your message will appear here...</div>
+                        
+                        <div class="embed-footer">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1077/1077035.png" class="footer-icon">
+                            <span id="previewFooter">Contributed by: Anonymous</span>
+                            <span class="embed-timestamp">Today at 12:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-panel glass-panel">
+                    <h4><i class="fa-solid fa-clock-rotate-left"></i> Your Recent Sends</h4>
+                    <div id="localHistoryList">
+                        <p class="empty-state">No reminders sent yet.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="toast">Reminder Sent Successfully! 🚀</div>
+
+    <script src="client.js"></script>
+</body>
+</html>
